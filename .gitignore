@@ -1,4 +1,7 @@
 build
+output/
+.reports
+__pycache__/
 src/settings.tex
 *.env*
 !*.env*.template

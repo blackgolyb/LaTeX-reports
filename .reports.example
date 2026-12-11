@@ -1,0 +1,17 @@
+# Optional defaults. Command arguments override REPORT and PROFILE.
+REPORT=templates/lab
+PROFILE=default
+
+# Optional external content and final PDFs.
+# Relative paths are based on the directory containing this .reports file.
+# Unset paths use the template repository's bundled content and output/.
+# REPORTS_DIR=./reports
+# PROFILES_DIR=./profiles
+# CODE_DIR=./code
+# OUTPUT_DIR=./pdfs
+
+# Advanced overrides (normally unnecessary):
+# BUILD_DIR=./build
+# LATEX_ENGINE=xelatex
+# LATEX_FLAGS="-interaction=nonstopmode -halt-on-error"
+# DOCKER_DEFAULT_PLATFORM=linux/amd64

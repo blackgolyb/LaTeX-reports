@@ -1,14 +1,32 @@
-version: "3.0"
+name: latex-reports
 services:
     texlive:
         build:
             context: .
             dockerfile: ./Dockerfile
         volumes:
-            - ${SRC_FOLDER}:/docs
-            - ${REPORTS_FOLDER}:/reports
-            - ${PROFILES_FOLDER}:/profiles
-            - ${BUILD_FOLDER}:/build
-            - ${CODE_FOLDER}:/code
+            - type: bind
+              source: ${TEMPLATE_DIR:?Run this service through just}
+              target: /docs
+            - type: bind
+              source: ${REPORTS_DIR:?Run this service through just}
+              target: /reports
+            - type: bind
+              source: ${PROFILES_DIR:?Run this service through just}
+              target: /profiles
+            - type: bind
+              source: ${BUILD_DIR:?Run this service through just}
+              target: /build
+            - type: bind
+              source: ${CODE_DIR:?Run this service through just}
+              target: /code
+        environment:
+            LATEX_ENGINE: ${LATEX_ENGINE:-xelatex}
+            LATEX_FLAGS: ${LATEX_FLAGS--interaction=nonstopmode -halt-on-error}
         working_dir: /docs
-        command: bash -c "mkdir -p /build && ${LATEX_PROGRAM} ${LATEX_ARGS} -output-directory=/build ${MAIN_FILE}"
+        command:
+            - bash
+            - -euc
+            - |
+              read -r -a flags <<< "$$LATEX_FLAGS"
+              exec "$$LATEX_ENGINE" "$${flags[@]}" -output-directory=/build main.tex
